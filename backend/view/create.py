@@ -11,14 +11,14 @@ from typing import Annotated
 from model.books import BookModel , Book , BookRequiredField
 
 db = BookModel()
-
 CreateRoute = fastapi.APIRouter(prefix="/Library")
 
-# Database
-db = BookModel()
-
-db2 = BookModel()
-@CreateRoute.post("/create",tags=["Library"],description="Create a New Book and Append to Database",response_model=Book,status_code=status.HTTP_201_CREATED)
+@CreateRoute.post("/create",
+                tags=["Library"],
+                description="Create a New Book and Append to Database",
+                response_model=Book,
+                status_code=status.HTTP_201_CREATED
+            )
 def Create(r : BookRequiredField ):
     appended : Book = db.append(
         title=r.title,
@@ -26,8 +26,6 @@ def Create(r : BookRequiredField ):
         year=r.year,
         isbn=r.isbn
     )
-    print(db2.get())
-    print(db.get())
     if appended != None : 
         return JSONResponse(
             appended.model_dump(),

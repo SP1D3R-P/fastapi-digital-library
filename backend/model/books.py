@@ -9,8 +9,6 @@ from uuid import UUID
 from model.utils import IdGen , Singleton
 from pprint import pformat
 
-def raise_(ex):
-    raise ex
 
 class BookRequiredField(pydantic.BaseModel):
     title : Annotated[str,Field(min_length=1)]
@@ -34,7 +32,7 @@ class Book(BookRequiredField) :
     #    isbn must be a valid length (10 or 13 characters). 
     
     # https://docs.pydantic.dev/latest/concepts/validators/#field-validators
-    id : Annotated[int,Field(ge=1)]
+    id : Annotated[int,Field(ge=1)] # Auto Incr
     _deleted : bool = False
     
     @property
@@ -80,16 +78,8 @@ class BookModel :
                     year=year,
                     isbn=isbn
                 )
-            self.db.update(
-                {
-                    id  : new_book 
-                }
-            )
-            self.isbn_idx.update(
-                {
-                    isbn : id 
-                }
-            )
+            self.db.update({ id  : new_book })
+            self.isbn_idx.update({isbn : id })
             return new_book
         
         return None
@@ -113,9 +103,7 @@ class BookModel :
         """As Data is not usally deleted but marked Deleted"""
         if (res := self.db.get(id,None)) != None :
             res.delete()
-            self.db.update({
-                id : res
-            })
+            self.db.update({id : res})
             return res 
         return None 
     
@@ -127,16 +115,12 @@ class BookModel :
         values = {**obj.model_dump()}
         values.update(changes)
         updated_book = Book(**values)
-        self.db.update(
-            {
-                id : updated_book
-            }
-        )
+        self.db.update({id : updated_book})
+
         if (isbn := changes.get("isbn")) != None : 
             self.isbn_idx.pop(obj.isbn) # This Should be ok ; as generally in database this is just an update 
-            self.isbn_idx.update(
-                {isbn : id}
-            )
+            self.isbn_idx.update({isbn : id})
+
         return updated_book
 
     def __str__(self : Self ) -> str :

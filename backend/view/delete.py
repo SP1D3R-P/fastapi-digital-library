@@ -7,11 +7,16 @@ from fastapi import status
 from model.books import BookModel , Book
 
 
+db = BookModel()
 DeleteRoute = fastapi.APIRouter(prefix="/Library")
 
-db = BookModel()
 
-@DeleteRoute.delete("/delete/{book_id}",tags=["Library"],description="Delete a Book From the Base; Given it's Id",response_model=Book,status_code=status.HTTP_200_OK)
+@DeleteRoute.delete("/delete/{book_id}",
+                tags=["Library"],
+                description="Delete a Book From the Base; Given it's Id",
+                response_model=Book,
+                status_code=status.HTTP_200_OK
+            )
 def delete(book_id : int ) : 
     result = db.remove(id=book_id)
     if result != None :
