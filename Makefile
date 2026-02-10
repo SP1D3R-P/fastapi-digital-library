@@ -1,15 +1,15 @@
 
 
-.PHONY : build run run_reload
+.PHONY : run 
 
-all : run_reload
 
-run : 
-	cd backend ;uv run uvicorn main:app 
+run :
 
-run_reload : 
-	cd backend ;uv run uvicorn main:app --reload
+	go run backend/cmd/*
 
 build : 
-	pip install uv 
-	uv sync 
+	go mod tidy 
+
+build_doc : 
+	go install github.com/swaggo/swag/cmd/swag@latest
+	cd backend ; swag init --parseDependency --parseInternal -g cmd/main.go -o ../docs 

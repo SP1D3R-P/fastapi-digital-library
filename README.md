@@ -1,22 +1,5 @@
 # fastapi-digital-library
 
-# Digital Library API
-
-A robust, RESTful API built with **FastAPI** designed to manage a library's digital catalog. This project demonstrates high-standard data validation using **Pydantic**, custom error handling for edge cases, and middleware integration for performance tracking and logging.
-
----
-
-## Features
-
-* **Strict Data Integrity**: Uses Pydantic models to enforce business rules on book data.
-* **Full CRUD Support**: Seamlessly Create, Read, Update, and Delete book records.
-* **Traffic Metadata Tracking**: Custom middleware logs user-agent strings and measures server processing time.
-* **Custom Exception Handling**: Returns clear, actionable JSON error messages for duplicate entries or missing resources.
-* **Interactive Documentation**: Integrated OpenAPI (Swagger) support for easy testing.
-
----
-
-
 
 ## API Endpoints
 
@@ -74,6 +57,6 @@ make run
 
 
 4. **Access the Documentation**
-Open your browser and navigate to `http://127.0.0.1:8000/docs` to interact with the API via the Swagger UI.
+Open your browser and navigate to `http://127.0.0.1:8000/swagger/index.html` to interact with the API via the Swagger UI.
 
 ---
